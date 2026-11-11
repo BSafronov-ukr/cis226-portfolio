@@ -1,0 +1,59 @@
+    1  printf '%s\n' 'source $VIMRUNTIME/defaults.vim' 'autocmd FileType * setlocal formatoptions-=cro' >> ~/.vimrc
+    2  vim hello.sh
+    3  cat -n hello.sh
+    4  bash -n hello.sh
+    5  bash hello.sh
+    6  ./hello.sh
+    7  chmod +x hello.sh
+    8  ls -l hello.sh
+    9  echo "My shell's PID is $$"
+   10  ./hello.sh
+   11  git add hello.sh
+   12  git commit -m "Add hello.sh"
+   13  shop="Driftwood Books"
+   14  echo "Welcome to $shop"
+   15  echo 'Welcome to $shop'
+   16  echo "$shop_sign"
+   17  echo "${shop}_sign"
+   18  shop2 = "Driftwood Books"
+   19  title=Sea Glass and Silence
+   20  title="Sea Glass and Silence"
+   21  bash -c 'echo "Child sees: [$shop]"'
+   22  export shop
+   23  bash -c 'echo "Child sees: [$shop]"'
+   24  today=$(date +%F)
+   25  echo "Today is $today"
+   26  f="/tmp/Sea Glass Report.txt"
+   27  touch "$f"
+   28  ls -l $f
+   29  ls -l "$f"
+   30  vim args.sh
+   31  vim greeter.sh
+   32  chmod +x args.sh greeter.sh
+   33  ./args.sh Compass Rose
+   34  ./args.sh "Compass Rose" 2026
+   35  ./greeter.sh
+   36  echo Sam | ./greeter.sh
+   37  git add args.sh greeter.sh
+   38  git commit -m "Add args.sh and greeter.sh"
+   39  vim sales.csv
+   40  vim sales-week2.csv
+   41  wc -l sales.csv sales-week2.csv
+   42  git add sales.csv sales-week2.csv
+   43  git commit -m "Add sales files"
+   44  vim opening-report.sh
+   45  bash -n opening-report.sh
+   46  chmod +x opening-report.sh
+   47  ./opening-report.sh
+   48  ./opening-report.sh sales-week2.csv
+   49  vim opening-report.sh
+   50  cat -n opening-report.sh
+   51  bash -n *.sh
+   52  echo Bohdan | ./opening-report.sh
+   53  echo Bohdan | ./opening-report.sh sales-week2.csv
+   54  echo Bohdan | ./opening-report.sh no-such-file.csv
+   55  git add opening-report.sh
+   56  git commit -m "Add opening-report.sh with online revenue"
+   57  { echo "== Scripts =="; ls -l *.sh; echo "== Default file =="; echo Sam | ./opening-report.sh; echo "== Week 2 file =="; echo Sam | ./opening-report.sh sales-week2.csv; } | tee week11_summary.txt
+   58  vim ../README.md
+   59  history > history-week11.txt

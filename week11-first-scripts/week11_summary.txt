@@ -1,0 +1,21 @@
+== Scripts ==
+-rwxrwxr-x 1 labex labex  64 Nov 11 15:42 args.sh
+-rwxrwxr-x 1 labex labex 107 Nov 11 15:42 greeter.sh
+-rwxrwxr-x 1 labex labex 137 Nov 11 15:40 hello.sh
+-rwxrwxr-x 1 labex labex 703 Nov 11 15:44 opening-report.sh
+== Default file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Wednesday.
+Reading: sales.csv
+Sales: 6
+Books: 22
+Revenue: $246.23
+Online revenue: $123.75
+== Week 2 file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Wednesday.
+Reading: sales-week2.csv
+Sales: 3
+Books: 12
+Revenue: $126.21
+Online revenue: $48.75
