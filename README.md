@@ -1,4 +1,4 @@
-# CIS 226 WSL Portfolio
+# CIS 226 Portfolio
 
 This portfolio records Linux work completed in Ubuntu on Windows Subsystem for Linux and LabEx Environment for CIS 226. The project demonstrates files, permissions, users, processes, cron backups, I/O redirection, and Git.
 
