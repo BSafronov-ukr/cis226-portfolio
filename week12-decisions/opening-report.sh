@@ -4,6 +4,13 @@ set -euo pipefail
 # Usage: ./opening-report.sh [sales-file]
 # Author: Bohdan
 
+case "${1:-}" in
+  -h|--help)
+    echo "Usage: ./opening-report.sh [sales-file]"
+    exit 0
+    ;;
+esac
+
 sales_file="${1:-sales.csv}"
 if [[ ! -f "$sales_file" ]]; then
   echo "Error: I can't find the file '$sales_file'." >&2
