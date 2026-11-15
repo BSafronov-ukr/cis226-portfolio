@@ -1,0 +1,36 @@
+== Scripts ==
+-rwxrwxr-x 1 labex labex  500 Nov 15 08:24 channel-note.sh
+-rwxrwxr-x 1 labex labex  338 Nov 15 08:24 confirm.sh
+-rwxrwxr-x 1 labex labex  197 Nov 15 08:23 file-check.sh
+-rwxrwxr-x 1 labex labex 1188 Nov 15 08:25 opening-report.sh
+-rwxrwxr-x 1 labex labex  178 Nov 15 08:24 safe-demo.sh
+-rwxrwxr-x 1 labex labex  284 Nov 15 08:23 stock-check.sh
+== Good file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Sunday.
+Reading: sales.csv
+Sales: 6
+Books: 22
+Revenue: $246.23
+Online revenue: $123.75
+Mood: Busy week
+exit code: 0
+== Week 2 file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Sunday.
+Reading: sales-week2.csv
+Sales: 3
+Books: 12
+Revenue: $126.21
+Online revenue: $48.75
+Mood: Steady week
+exit code: 0
+== Missing file ==
+Error: I can't find the file 'no-such-file.csv'.
+exit code: 1
+== No sales ==
+Error: 'header-only.csv' has no sales in it.
+exit code: 2
+== Channel note ==
+Pack it, print the label, and drop it at the post office.
+exit code: 0

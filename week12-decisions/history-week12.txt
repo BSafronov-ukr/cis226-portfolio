@@ -1,0 +1,305 @@
+    1  ls -la ~ ~/project; GIT_TERMINAL_PROMPT=0 timeout 14 git clone https://github.com/BSafronov-ukr/cis226-portfolio.git
+    2  ls -la ~/project; curl -IsS --max-time 5 https://codeload.github.com/BSafronov-ukr/cis226-portfolio/tar.gz/refs/heads/main | head -3
+    3  cd ~/project
+    4  mkdir -p cis226-portfolio/week12-decisions
+    5  cd cis226-portfolio
+    6  git init -b main
+    7  git remote add origin https://github.com/BSafronov-ukr/cis226-portfolio.git
+    8  git config user.name "Bohdan Safronov"
+    9  git config user.email "177071784+BSafronov-ukr@users.noreply.github.com"
+   10  cd week12-decisions
+   11  cat > 'opening-report.sh' <<'FILE'
+#!/bin/bash
+# opening-report.sh - Driftwood Books morning report
+# Usage: ./opening-report.sh [sales-file]
+# Author: Bohdan
+
+sales_file="${1:-sales.csv}"
+read -r -p "Who is opening the shop? " opener
+sales=$(awk -F, 'NR>1' "$sales_file" | wc -l)
+books=$(awk -F, 'NR>1 {b+=$3} END {print b}' "$sales_file")
+revenue=$(awk -F, 'NR>1 {t+=$3*$4} END {printf "%.2f", t}' "$sales_file")
+online=$(awk -F, 'NR>1 && $5=="online" {t+=$3*$4} END {printf "%.2f", t}' "$sales_file")
+
+echo "=== Driftwood Books: Morning Report ==="
+echo "Good morning, $opener. Today is $(date +%A)."
+echo "Reading: $sales_file"
+echo "Sales: $sales"
+echo "Books: $books"
+echo "Revenue: \$${revenue}"
+echo "Online revenue: \$${online}"
+FILE
+
+   12  cat > 'sales.csv' <<'FILE'
+date,title,qty,price,channel
+2026-09-30,Compass Rose,3,16.25,online
+2026-09-30,Salt and Paper,5,7.50,shop
+2026-10-01,Tides of Tuesday,2,9.99,shop
+2026-10-02,Compass Rose,4,16.25,market
+2026-10-03,The Quiet Harbor,6,10.00,online
+2026-10-04,Salt and Paper,2,7.50,online
+FILE
+
+   13  cat > 'sales-week2.csv' <<'FILE'
+date,title,qty,price,channel
+2026-10-07,Tides of Tuesday,4,9.99,shop
+2026-10-07,Compass Rose,3,16.25,online
+2026-10-08,Salt and Paper,5,7.50,market
+FILE
+
+   14  chmod +x opening-report.sh
+   15  ls
+   16  git add .
+   17  git commit -m "Start Week 12 with Lab 11 files"
+   18  ls sales.csv
+   19  echo $?
+   20  ls no-such-file.csv
+   21  echo $?
+   22  grep -q 'Compass Rose' sales.csv
+   23  echo $?
+   24  grep -q 'Moby Dick' sales.csv
+   25  echo $?
+   26  ls no-such-file.csv
+   27  echo 'Checking...'
+   28  echo $?
+   29  bash -c 'exit 3'
+   30  echo $?
+   31  true
+   32  echo $?
+   33  false
+   34  echo $?
+   35  [[ -f sales.csv ]]
+   36  echo $?
+   37  [[ -f no-such-file.csv ]]
+   38  echo $?
+   39  touch empty.csv
+   40  [[ -s empty.csv ]]
+   41  echo $?
+   42  [[ -s sales.csv ]]
+   43  echo $?
+   44  name='Sam'
+   45  [[ "$name" = "Sam" ]]
+   46  echo $?
+   47  [[ 22 -ge 20 ]]
+   48  echo $?
+   49  [[ 9 -ge 20 ]]
+   50  echo $?
+   51  vim -Nu NONE -es 'file-check.sh' <<'VIM'
+a
+#!/bin/bash
+# file-check.sh - look before you leap
+file="${1:-sales.csv}"
+if [[ -f "$file" ]]; then
+  echo "Found $file ($(wc -l < "$file") lines)."
+else
+  echo "Can't find $file." >&2
+  exit 1
+fi
+.
+wq
+VIM
+
+   52  vim -Nu NONE -es 'stock-check.sh' <<'VIM'
+a
+#!/bin/bash
+# stock-check.sh - how many copies are on the shelf?
+copies="${1:-0}"
+if [[ $copies -eq 0 ]]; then
+  echo "Out of stock. Reorder today."
+elif [[ $copies -lt 5 ]]; then
+  echo "Running low ($copies left). Reorder this week."
+else
+  echo "Plenty on the shelf ($copies)."
+fi
+.
+wq
+VIM
+
+   53  chmod +x file-check.sh stock-check.sh
+   54  ./file-check.sh
+   55  ./file-check.sh sales-week2.csv
+   56  ./file-check.sh no-such-file.csv
+   57  echo $?
+   58  ./stock-check.sh 0
+   59  ./stock-check.sh 3
+   60  ./stock-check.sh 12
+   61  git add file-check.sh stock-check.sh
+   62  git commit -m "Add file-check.sh and stock-check.sh"
+   63  vim -Nu NONE -es 'channel-note.sh' <<'VIM'
+a
+#!/bin/bash
+# channel-note.sh - what to do with an order, by sales channel
+channel="${1:-}"
+case "$channel" in
+  online)
+    echo "Pack it, print the label, and drop it at the post office."
+    ;;
+  shop)
+    echo "Ring it up at the counter and offer a bag."
+    ;;
+  market)
+    echo "Take cash or card at the stall, and keep the receipt."
+    ;;
+  "")
+    echo "Usage: ./channel-note.sh online|shop|market" >&2
+    exit 1
+    ;;
+  *)
+    echo "Unknown channel: $channel" >&2
+    exit 2
+    ;;
+esac
+.
+wq
+VIM
+
+   64  vim -Nu NONE -es 'confirm.sh' <<'VIM'
+a
+#!/bin/bash
+# confirm.sh - ask before doing something you cannot undo
+read -r -p "Delete scratch.txt? (y/n) " answer
+case "$answer" in
+  [Yy]|[Yy][Ee][Ss])
+    rm -f scratch.txt
+    echo "scratch.txt deleted."
+    ;;
+  [Nn]|[Nn][Oo])
+    echo "OK, nothing deleted."
+    ;;
+  *)
+    echo "Please answer y or n." >&2
+    exit 1
+    ;;
+esac
+.
+wq
+VIM
+
+   65  chmod +x channel-note.sh confirm.sh
+   66  ./channel-note.sh online
+   67  ./channel-note.sh shop
+   68  ./channel-note.sh market
+   69  ./channel-note.sh pigeon
+   70  echo $?
+   71  ./channel-note.sh
+   72  echo $?
+   73  touch scratch.txt
+   74  printf 'maybe\n' | ./confirm.sh
+   75  echo $?
+   76  ls scratch.txt
+   77  printf 'n\n' | ./confirm.sh
+   78  echo $?
+   79  ls scratch.txt
+   80  printf 'y\n' | ./confirm.sh
+   81  echo $?
+   82  ls scratch.txt
+   83  git add channel-note.sh confirm.sh
+   84  git commit -m "Add channel-note.sh and confirm.sh"
+   85  cp sales.csv sales.bak && echo 'Backup worked.'
+   86  cp no-such-file.csv oops.bak && echo 'Backup worked.'
+   87  cp no-such-file.csv oops.bak || echo 'Backup FAILED. Do not delete anything!'
+   88  cp no-such-file.csv oops.bak ; echo 'Now deleting the originals...'
+   89  cp no-such-file.csv oops.bak && echo 'Now deleting the originals...'
+   90  rm -f sales.bak
+   91  vim -Nu NONE -es 'safe-demo.sh' <<'VIM'
+a
+#!/bin/bash
+# safe-demo.sh - what the safety switches do
+echo "Step 1: copy the sales file"
+cp no-such-file.csv /tmp/copy.csv
+echo "Step 2: delete the original (pretend)"
+.
+wq
+VIM
+
+   92  chmod +x safe-demo.sh
+   93  ./safe-demo.sh
+   94  sed -i '1a set -e' safe-demo.sh
+   95  head -3 safe-demo.sh
+   96  ./safe-demo.sh
+   97  echo $?
+   98  backup_dir=""
+   99  echo "Would delete: $backup_dir/*"
+  100  bash -c 'echo "Hello, $nmae"'
+  101  bash -c 'set -u; echo "Hello, $nmae"'
+  102  bash -c 'false | true; echo "Without pipefail: $?"'
+  103  bash -c 'set -o pipefail; false | true; echo "With pipefail: $?"'
+  104  git add safe-demo.sh
+  105  git commit -m "Add safe-demo.sh before upgrading the report"
+  106  sed -i '1a set -euo pipefail' opening-report.sh
+  107  head -3 opening-report.sh
+  108  vim -Nu NONE -es opening-report.sh <<'VIM'
+/^sales_file=/a
+if [[ ! -f "$sales_file" ]]; then
+  echo "Error: I can't find the file '$sales_file'." >&2
+  exit 1
+elif [[ $(wc -l < "$sales_file") -lt 2 ]]; then
+  echo "Error: '$sales_file' has no sales in it." >&2
+  exit 2
+fi
+.
+/^echo "===/i
+if [[ $books -ge 20 ]]; then
+  mood="Busy week"
+elif [[ $books -ge 10 ]]; then
+  mood="Steady week"
+else
+  mood="Quiet week"
+fi
+
+.
+$a
+echo "Mood: $mood"
+.
+wq
+VIM
+
+  109  echo Sam | ./opening-report.sh
+  110  echo Sam | ./opening-report.sh sales-week2.csv
+  111  echo Sam | ./opening-report.sh no-such-file.csv
+  112  echo $?
+  113  echo Sam | ./opening-report.sh empty.csv
+  114  echo $?
+  115  printf 'date,title,qty,price,channel\n' > header-only.csv
+  116  echo Sam | ./opening-report.sh header-only.csv
+  117  echo $?
+  118  git add opening-report.sh empty.csv header-only.csv
+  119  git commit -m "Add file check, mood line, and safety switches to opening-report.sh"
+  120  vim -Nu NONE -es opening-report.sh <<'VIM'
+/^sales_file=/i
+case "${1:-}" in
+  -h|--help)
+    echo "Usage: ./opening-report.sh [sales-file]"
+    exit 0
+    ;;
+esac
+
+.
+wq
+VIM
+
+  121  ./opening-report.sh --help; echo $?
+  122  git add opening-report.sh
+  123  git commit -m "Add opening report help"
+  124  for script in *.sh; do bash -n "$script" || break; done
+  125  {   echo "== Scripts =="; ls -l *.sh;   echo "== Good file ==";   echo "Sam" | ./opening-report.sh; echo "exit code: $?";   echo "== Week 2 file ==";   echo "Sam" | ./opening-report.sh sales-week2.csv; echo "exit code: $?";   echo "== Missing file ==";   ./opening-report.sh no-such-file.csv 2>&1; echo "exit code: $?";   echo "== No sales ==";   ./opening-report.sh header-only.csv 2>&1; echo "exit code: $?";   echo "== Channel note ==";   ./channel-note.sh online; echo "exit code: $?"; } | tee week12_summary.txt
+  126  vim -Nu NONE -es '../README.md' <<'VIM'
+a
+# CIS 226 WSL Portfolio
+
+This portfolio records Linux work completed in Ubuntu on Windows Subsystem for Linux and LabEx Environment for CIS 226. The project demonstrates files, permissions, users, processes, cron backups, I/O redirection, and Git.
+
+## Contents
+
+- `weeks-01-07/week05-permissions.md`: permission tests and their observed results
+- `week08-rehearsal/rehearsal_summary.txt`: the actual six-block rehearsal summary
+- `week09-networking/`: my Week 9 work: finding whether a problem is the network or the host
+- `week10-text-tools/` - my Week 10 work: editing text with vim, sed, and awk
+
+- week11-first-scripts: my first Bash scripts
+- week12-decisions: scripts that make decisions
+.
+wq
+VIM
+
+  127  history > history-week12.txt

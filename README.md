@@ -10,3 +10,4 @@ This portfolio records Linux work completed in Ubuntu on Windows Subsystem for L
 - `week10-text-tools/` - my Week 10 work: editing text with vim, sed, and awk
 
 - week11-first-scripts: my first Bash scripts
+- week12-decisions: scripts that make decisions
