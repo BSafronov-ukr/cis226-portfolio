@@ -1,0 +1,34 @@
+== Scripts ==
+-rwxrwxr-x 1 labex labex  419 Nov 27 18:14 ask-channel-patient.sh
+-rwxrwxr-x 1 labex labex  320 Nov 27 18:12 ask-channel.sh
+-rwxrwxr-x 1 labex labex  454 Nov 27 18:12 channel-note.sh
+-rwxrwxr-x 1 labex labex 1173 Nov 27 18:12 opening-report.sh
+-rwxrwxr-x 1 labex labex  221 Nov 27 18:13 packing-notes.sh
+-rwxrwxr-x 1 labex labex 1140 Nov 27 18:13 report-all.sh
+-rwxrwxr-x 1 labex labex  269 Nov 27 18:14 tally.sh
+== Report on every file ==
+report-all: FAIL empty.csv - exit code 2
+report-all: FAIL header-only.csv - exit code 2
+report-all: OK   sales-week1.csv - Mood: Busy week
+report-all: OK   sales-week2.csv - Mood: Steady week
+report-all: OK   sales-week3.csv - Mood: Steady week
+report-all: OK   sales-week4.csv - Mood: Quiet week
+report-all: Done: 4 good, 2 bad, out of 6 files.
+exit code: 3
+== Missing folder ==
+Error: 'no-such-folder' is not a folder.
+exit code: 1
+== Fixed tally ==
+sales-week1.csv: 22 books
+sales-week2.csv: 12 books
+sales-week3.csv: 14 books
+sales-week4.csv: 3 books
+Total books: 51
+exit code: 0
+== Packing notes ==
+== online ==
+Pack it, print the label, and drop it at the post office.
+== shop ==
+Ring it up at the counter and offer a bag.
+== market ==
+Take cash or card at the stall, and keep the receipt.

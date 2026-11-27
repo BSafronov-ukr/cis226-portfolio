@@ -1,0 +1,40 @@
+== Valid channel after three invalid answers ==
+Hmm, 'pigeon' is not a channel. Try again.
+Hmm, '' is not a channel. Try again.
+Hmm, 'Shop' is not a channel. Try again.
+Ring it up at the counter and offer a bag.
+exit code: 0
+== End of input ==
+exit code: 1
+== Side Quest: uppercase channel ==
+Ring it up at the counter and offer a bag.
+exit code: 0
+== Side Quest: three invalid answers ==
+Not a channel. Tries used: 1 of 3.
+Not a channel. Tries used: 2 of 3.
+Not a channel. Tries used: 3 of 3.
+exit code: 1
+== No CSV files ==
+Error: no .csv files in 'empty-folder'.
+exit code: 2
+== Syntax checks ==
+ask-channel-patient.sh: 0
+ask-channel.sh: 0
+channel-note.sh: 0
+opening-report.sh: 0
+packing-notes.sh: 0
+report-all.sh: 0
+tally.sh: 0
+== Fixed tally trace ==
++ total=0
++ for file in sales-week*.csv
+++ awk -F, 'NR > 1 { sum += $3 } END { print sum }' sales-week1.csv
++ books=22
++ total=22
++ echo 'sales-week1.csv: 22 books'
+sales-week1.csv: 22 books
++ for file in sales-week*.csv
+++ awk -F, 'NR > 1 { sum += $3 } END { print sum }' sales-week2.csv
++ books=12
++ total=34
++ echo 'sales-week2.csv: 12 books'
