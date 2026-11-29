@@ -1,0 +1,9 @@
+Usage: ./capstone.sh [--help]
+Skeleton for grouping repeated messages in saved web development logs.
+exit code: 0
+2026-11-30 00:51:36 capstone: Start
+2026-11-30 00:51:36 capstone: TODO: extract and count web errors during Week 15
+2026-11-30 00:51:36 capstone: Done
+2026-11-30 00:51:36 capstone: Start
+2026-11-30 00:51:36 capstone: TODO: extract and count web errors during Week 15
+2026-11-30 00:51:36 capstone: Done
