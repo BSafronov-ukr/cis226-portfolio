@@ -1,0 +1,4 @@
+      2 TypeError: canvas is null at physics.js:18
+      1 [HTML] Error: unclosed tag <section> at index.html:27
+      1 ReferenceError: gravity is not defined at physics.js:42
+      1 Failed to load resource: 404 /scripts/forces.js
