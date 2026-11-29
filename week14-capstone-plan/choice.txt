@@ -1,0 +1,4 @@
+First choice: Web error summary for my physics website
+Backup idea: Disk space watchdog
+Why: Repeated JavaScript errors can bury useful messages; a small Bash tool can group saved log messages safely on fake data.
+
