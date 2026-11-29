@@ -1,0 +1,71 @@
+    1  pwdls -lagit ls-remote https://github.com/BSafronov-ukr/cis226-portfolio.git HEAD
+    2  pwd
+    3  ls -la
+    4  timeout 20 git ls-remote https://github.com/BSafronov-ukr/cis226-portfolio.git HEAD
+    5  echo "remote check exit: $?"
+    6  timeout 15 curl -L --connect-timeout 5 https://raw.githubusercontent.com/BSafronov-ukr/cis226-portfolio/main/week13-loops/report-all.sh -o /tmp/report-all.sh
+    7  echo "download exit: $?"
+    8  ls -lh ~/project
+    9  mkdir -p ~/project/cis226-portfolio/week13-loops ~/project/cis226-portfolio/week14-capstone-plan
+   10  cd ~/project/cis226-portfolio
+   11  git init -b main
+   12  git config user.name BSafronov-ukr
+   13  git config user.email BSafronov-ukr@users.noreply.github.com
+   14  vim -Nu NONE week13-loops/report-all.sh
+   15  git add week13-loops/report-all.sh
+   16  git commit -m 'Restore Week 13 size reference for LabEx'
+   17  BASE=$(git rev-parse HEAD)
+   18  cd week14-capstone-plan
+   19  wc -l ../week13-loops/report-all.sh
+   20  vim -Nu NONE choice.txt
+   21  git add choice.txt
+   22  git commit -m 'Choose my Capstone project'
+   23  mkdir -p testdata
+   24  vim -Nu NONE spike.sh
+   25  chmod +x spike.sh
+   26  bash -n spike.sh
+   27  ./spike.sh 2>&1 | tee spike-output.txt
+   28  wc -l spike.sh ../week13-loops/report-all.sh
+   29  git add spike.sh spike-output.txt
+   30  git commit -m 'Add spike for the riskiest step'
+   31  cat > PLAN.md <<'EOF'
+# Capstone Plan
+## Problem
+## What it does
+## How it works
+## What can go wrong
+## How I will test it
+## Week 15 schedule
+EOF
+
+   32  cp PLAN.md PLAN-starter.md
+   33  vim -Nu NONE check-plan.sh
+   34  chmod +x check-plan.sh
+   35  bash -n check-plan.sh
+   36  ./check-plan.sh; echo "exit code: $?"
+   37  ./check-plan.sh --help; echo "exit code: $?"
+   38  ./check-plan.sh no-such-plan.md; echo "exit code: $?"
+   39  touch blank.md
+   40  ./check-plan.sh blank.md; echo "exit code: $?"
+   41  rm blank.md
+   42  git add check-plan.sh PLAN.md PLAN-starter.md
+   43  git commit -m 'Add check-plan.sh and the plan starter'
+   44  vim -Nu NONE PLAN.md
+   45  ./check-plan.sh; echo "exit code: $?"
+   46  vim -Nu NONE PLAN.md
+   47  ./check-plan.sh; echo "exit code: $?"
+   48  wc -w PLAN.md
+   49  git add PLAN.md
+   50  git commit -m 'Write the Capstone plan'
+   51  vim -Nu NONE capstone.sh
+   52  chmod +x capstone.sh
+   53  bash -n capstone.sh
+   54  { ./capstone.sh --help; echo "exit code: $?"; ./capstone.sh; cat capstone.log; } | tee sidequest-output.txt
+   55  rm capstone.log
+   56  git add capstone.sh sidequest-output.txt
+   57  git commit -m 'Add capstone.sh skeleton Side Quest'
+   58  pwd
+   59  rm -r testdata
+   60  { echo '== Scripts =='; ls -l *.sh; echo '== Plan check =='; ./check-plan.sh 2>&1; echo "exit code: $?"; echo '== Starter template =='; ./check-plan.sh PLAN-starter.md 2>&1; echo "exit code: $?"; echo '== Missing file =='; ./check-plan.sh no-such-plan.md 2>&1; echo "exit code: $?"; echo '== Empty file =='; touch blank.md; ./check-plan.sh blank.md 2>&1; echo "exit code: $?"; rm blank.md; echo '== Spike output =='; cat spike-output.txt; echo '== Plan size =='; wc -w PLAN.md; } | tee week14_summary.txt
+   61  vim -Nu NONE ../README.md
+   62  history > history-week14.txt

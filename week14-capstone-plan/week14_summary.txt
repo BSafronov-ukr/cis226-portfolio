@@ -1,0 +1,35 @@
+== Scripts ==
+-rwxrwxr-x 1 labex labex  520 Nov 30 00:51 capstone.sh
+-rwxrwxr-x 1 labex labex 1407 Nov 30 00:49 check-plan.sh
+-rwxrwxr-x 1 labex labex  635 Nov 30 00:49 spike.sh
+== Plan check ==
+check-plan: OK Problem - 47 words
+check-plan: OK What it does - 81 words
+check-plan: OK How it works - 79 words
+check-plan: OK What can go wrong - 55 words
+check-plan: OK How I will test it - 54 words
+check-plan: OK Week 15 schedule - 73 words
+check-plan: Done: 6 of 6 sections OK, 422 words.
+exit code: 0
+== Starter template ==
+check-plan: MISSING Problem - 0 words, need at least 10
+check-plan: MISSING What it does - 0 words, need at least 10
+check-plan: MISSING How it works - 0 words, need at least 10
+check-plan: MISSING What can go wrong - 0 words, need at least 10
+check-plan: MISSING How I will test it - 0 words, need at least 10
+check-plan: MISSING Week 15 schedule - 0 words, need at least 10
+check-plan: Done: 0 of 6 sections OK, 28 words.
+exit code: 3
+== Missing file ==
+Error: 'no-such-plan.md' is not a file.
+exit code: 1
+== Empty file ==
+Error: 'blank.md' is empty.
+exit code: 2
+== Spike output ==
+      2 TypeError: canvas is null at physics.js:18
+      1 [HTML] Error: unclosed tag <section> at index.html:27
+      1 ReferenceError: gravity is not defined at physics.js:42
+      1 Failed to load resource: 404 /scripts/forces.js
+== Plan size ==
+422 PLAN.md
